@@ -257,12 +257,12 @@ interface ApiService {
 
     /** DSO login. */
     @Headers("Accept: application/json", "X-Tunnel-Skip-Anti-Phishing-Page: true")
-    @POST("api/Auth/DSO-DMSFCLogin")
+    @POST("api/Auth/DSO-DMSFCLogin-APP")
     fun dsoLogin(@Body request: DSOLoginRequest): Call<DSOLoginResponse>
 
     /** DMSFC login (same endpoint as DSO, usertype_id = 6). */
     @Headers("Accept: application/json", "X-Tunnel-Skip-Anti-Phishing-Page: true")
-    @POST("api/Auth/DSO-DMSFCLogin")
+    @POST("api/Auth/DSO-DMSFCLogin-APP")
     fun dmsfcLogin(@Body request: DSOLoginRequest): Call<DSOLoginResponse>
 
     /** Fetch paddy capacity details for an MSP centre (PACS). */

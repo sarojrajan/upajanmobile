@@ -134,6 +134,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".dso.PacsInspectionActivity"
+            android:exported="false"/>
+
+        <activity
             android:name=".MainDashboardActivity"
             android:exported="true">
 

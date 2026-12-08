@@ -17,8 +17,8 @@ import javax.net.ssl.TrustManager
 import javax.net.ssl.X509TrustManager
 
 object RetrofitClient {
-    //private const val BASE_URL = "https://180zp95b-44302.inc1.devtunnels.ms/"
-    private const val BASE_URL = "https://uparjan.jharkhand.gov.in/"
+    private const val BASE_URL = "https://180zp95b-44302.inc1.devtunnels.ms/"
+    //private const val BASE_URL = "https://uparjan.jharkhand.gov.in/"
 
     // WARNING: Disables SSL certificate + hostname verification for ALL API calls.
     // Set to false (or tie it to BuildConfig.DEBUG) before releasing the app.

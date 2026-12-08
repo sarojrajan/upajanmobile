@@ -1,16 +1,25 @@
 package com.example.farmerapplication.dso
 
 import android.app.AlertDialog
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import com.example.farmerapplication.R
 import com.example.farmerapplication.MainDashboardActivity  // adjust package if different
 
 class DSODashboardActivity : ComponentActivity() {
+
+    private lateinit var btnPacsInspection: LinearLayout
+
+    // Prevents opening the same screen twice on fast double-taps
+    private var lastClickTime = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,7 +40,33 @@ class DSODashboardActivity : ComponentActivity() {
             // TODO: open DSO profile screen
         }
 
+        btnPacsInspection = findViewById(R.id.btnPacsInspection)
+        btnPacsInspection.setOnClickListener {
+            if (isDoubleClick()) return@setOnClickListener
+            openPacsInspection(officerName)
+        }
+
         setupBackPressHandler()
+    }
+
+    private fun openPacsInspection(officerName: String) {
+        val intent = Intent(this, PacsInspectionActivity::class.java).apply {
+            putExtra("officer_name", officerName)
+        }
+        try {
+            // Do NOT call finish() here – pressing back on the inspection
+            // screen should return to this dashboard.
+            startActivity(intent)
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(this, "Unable to open PACS Inspection", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun isDoubleClick(): Boolean {
+        val now = SystemClock.elapsedRealtime()
+        if (now - lastClickTime < 800) return true
+        lastClickTime = now
+        return false
     }
 
     // Logout confirmation dialog
