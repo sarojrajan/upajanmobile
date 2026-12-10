@@ -153,20 +153,6 @@
                         android:orientation="vertical"
                         android:visibility="gone">
 
-                        <!--
-                      <Button
-                          android:id="@+id/btnCaptureWeighing"
-                          android:layout_width="match_parent"
-                          android:layout_height="48dp"
-                          android:background="@drawable/login_button_bg"
-                          android:elevation="3dp"
-                          android:fontFamily="sans-serif-medium"
-                          android:text="Capture Image"
-                          android:textAllCaps="false"
-                          android:textColor="#FFFFFF"
-                          android:textSize="15sp" />
-                              -->
-
                         <Button
                             android:id="@+id/btnCaptureWeighing"
                             android:layout_width="wrap_content"
@@ -187,19 +173,19 @@
                             android:textSize="15sp"
                             android:textStyle="bold" />
 
-                      <ImageView
-                          android:id="@+id/imgWeighingPreview"
-                          android:layout_width="match_parent"
-                          android:layout_height="180dp"
-                          android:layout_marginTop="8dp"
-                          android:background="#E8F5E9"
-                          android:contentDescription="Weighing machine image preview"
-                          android:scaleType="centerCrop"
-                          android:visibility="gone" />
-                  </LinearLayout>
-              </LinearLayout>
+                        <ImageView
+                            android:id="@+id/imgWeighingPreview"
+                            android:layout_width="match_parent"
+                            android:layout_height="180dp"
+                            android:layout_marginTop="8dp"
+                            android:background="#E8F5E9"
+                            android:contentDescription="Weighing machine image preview"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
 
-              <!-- Weighing Machine Calibration -->
+                <!-- Weighing Machine Calibration -->
                 <LinearLayout
                     android:id="@+id/layoutCalibrationCard"
                     android:layout_width="match_parent"
@@ -280,86 +266,45 @@
                             android:drawablePadding="12dp"
                             android:paddingEnd="16dp" />
 
-                        <TextView
-                            style="@style/FarmerFormLabel"
-                            android:text="Calibration Certificate / Stamp No." />
-
-                        <EditText
-                            android:id="@+id/edtCalibrationCertNo"
-                            style="@style/FarmerEditableField"
-                            android:hint="Enter certificate number"
-                            android:inputType="textCapCharacters"
-                            android:maxLength="50" />
-
-                        <TextView
-                            style="@style/FarmerFormLabel"
-                            android:text="Standard Test Weight (kg)" />
-
-                        <EditText
-                            android:id="@+id/edtStandardWeight"
-                            style="@style/FarmerEditableField"
-                            android:hint="e.g. 50.000"
-                            android:inputType="numberDecimal"
-                            android:maxLength="10" />
-
-                        <TextView
-                            style="@style/FarmerFormLabel"
-                            android:text="Weight Shown on Machine (kg)" />
-
-                        <EditText
-                            android:id="@+id/edtDisplayedWeight"
-                            style="@style/FarmerEditableField"
-                            android:hint="e.g. 50.020"
-                            android:inputType="numberDecimal"
-                            android:maxLength="10" />
-
-                        <TextView
-                            android:id="@+id/txtWeightDifference"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="Difference: —"
-                            android:textColor="#757575"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
-
-                        <LinearLayout
-                            android:id="@+id/layoutCalibrationCapture"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:orientation="vertical">
-
-                            <Button
-                                android:id="@+id/btnCaptureCalibration"
-                                android:layout_width="wrap_content"
-                                android:layout_height="46dp"
-                                android:layout_gravity="center_horizontal"
-                                android:minWidth="180dp"
-                                android:background="@drawable/login_button_bg"
-                                android:drawableStart="@drawable/ic_camera"
-                                android:drawablePadding="8dp"
-                                android:elevation="3dp"
-                                android:fontFamily="sans-serif-medium"
-                                android:gravity="center"
-                                android:paddingStart="16dp"
-                                android:paddingEnd="16dp"
-                                android:text="Capture Image (test weight on machine)"
-                                android:textAllCaps="false"
-                                android:textColor="#FFFFFF"
-                                android:textSize="14sp" />
-
-                            <ImageView
-                                android:id="@+id/imgCalibrationPreview"
-                                android:layout_width="match_parent"
-                                android:layout_height="180dp"
-                                android:layout_marginTop="8dp"
-                                android:background="#E8F5E9"
-                                android:contentDescription="Calibration image preview"
-                                android:scaleType="centerCrop"
-                                android:visibility="gone" />
-                        </LinearLayout>
                     </LinearLayout>
+                </LinearLayout>
+
+                <!-- Online Quantity and Quantity in PACS -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/login_card_bg"
+                    android:elevation="3dp"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        style="@style/FarmerFormLabel"
+                        android:text="Online Quantity (Qntls)" />
+
+                    <TextView
+                        android:id="@+id/txtOnlineQuantity"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="1200.00 Qntls"
+                        android:textColor="#1B5E20"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        style="@style/FarmerFormLabel"
+                        android:layout_marginTop="10dp"
+                        android:text="Quantity in PACS (Qntls)" />
+
+                    <EditText
+                        android:id="@+id/edtQuantityInPacs"
+                        style="@style/FarmerEditableField"
+                        android:hint="Enter quantity in Qntls"
+                        android:inputType="numberDecimal"
+                        android:maxLength="12" />
                 </LinearLayout>
 
                 <!-- Bag Quantity -->
@@ -432,42 +377,7 @@
                             android:textColor="#212121" />
                     </RadioGroup>
 
-                    <LinearLayout
-                        android:id="@+id/layoutBagQualityCapture"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:orientation="vertical">
 
-                        <Button
-                            android:id="@+id/btnCaptureBagQuality"
-                            android:layout_width="wrap_content"
-                            android:layout_height="46dp"
-                            android:layout_gravity="center_horizontal"
-                            android:minWidth="180dp"
-                            android:background="@drawable/login_button_bg"
-                            android:drawableStart="@drawable/ic_camera"
-                            android:drawablePadding="8dp"
-                            android:elevation="3dp"
-                            android:fontFamily="sans-serif-medium"
-                            android:gravity="center"
-                            android:paddingStart="20dp"
-                            android:paddingEnd="20dp"
-                            android:text="Capture Image"
-                            android:textAllCaps="false"
-                            android:textColor="#FFFFFF"
-                            android:textSize="15sp" />
-
-                        <ImageView
-                            android:id="@+id/imgBagQualityPreview"
-                            android:layout_width="match_parent"
-                            android:layout_height="180dp"
-                            android:layout_marginTop="8dp"
-                            android:background="#E8F5E9"
-                            android:contentDescription="Bag quality image preview"
-                            android:scaleType="centerCrop"
-                            android:visibility="gone" />
-                    </LinearLayout>
                 </LinearLayout>
 
                 <!-- POS Machine -->
@@ -627,105 +537,7 @@
                 </LinearLayout>
 
                 <!-- Geofencing -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    android:background="@drawable/login_card_bg"
-                    android:elevation="3dp"
-                    android:orientation="vertical"
-                    android:padding="12dp">
 
-                    <TextView
-                        style="@style/FarmerFormLabel"
-                        android:text="Geofencing Done? (PACS fencing &lt; 50 m)" />
-
-                    <RadioGroup
-                        android:id="@+id/rgGeofencing"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
-
-                        <RadioButton
-                            android:id="@+id/rbGeofencingYes"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:buttonTint="#1B5E20"
-                            android:text="Yes"
-                            android:textColor="#212121" />
-
-                        <RadioButton
-                            android:id="@+id/rbGeofencingNo"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:buttonTint="#1B5E20"
-                            android:text="No"
-                            android:textColor="#212121" />
-                    </RadioGroup>
-
-                    <LinearLayout
-                        android:id="@+id/layoutGeofencingCapture"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:orientation="vertical"
-                        android:visibility="gone">
-
-                        <TextView
-                            style="@style/FarmerFormLabel"
-                            android:text="PACS Latitude" />
-
-                        <EditText
-                            android:id="@+id/edtPacsLatitude"
-                            style="@style/FarmerEditableField"
-                            android:hint="e.g. 25.594095"
-                            android:inputType="numberDecimal|numberSigned"
-                            android:maxLength="12" />
-
-                        <TextView
-                            style="@style/FarmerFormLabel"
-                            android:text="PACS Longitude" />
-
-                        <EditText
-                            android:id="@+id/edtPacsLongitude"
-                            style="@style/FarmerEditableField"
-                            android:hint="e.g. 85.137566"
-                            android:inputType="numberDecimal|numberSigned"
-                            android:maxLength="12" />
-
-                        <Button
-                            android:id="@+id/btnCaptureGeofencing"
-                            android:layout_width="wrap_content"
-                            android:layout_height="46dp"
-                            android:layout_gravity="center_horizontal"
-                            android:layout_marginTop="8dp"
-                            android:minWidth="180dp"
-                            android:background="@drawable/login_button_bg"
-                            android:drawableStart="@drawable/ic_camera"
-                            android:drawablePadding="8dp"
-                            android:elevation="3dp"
-                            android:fontFamily="sans-serif-medium"
-                            android:gravity="center"
-                            android:paddingStart="20dp"
-                            android:paddingEnd="20dp"
-                            android:text="Capture Image"
-                            android:textAllCaps="false"
-                            android:textColor="#FFFFFF"
-                            android:textSize="15sp" />
-
-                        <ImageView
-                            android:id="@+id/imgGeofencingPreview"
-                            android:layout_width="match_parent"
-                            android:layout_height="180dp"
-                            android:layout_marginTop="8dp"
-                            android:background="#E8F5E9"
-                            android:contentDescription="Geofencing image preview"
-                            android:scaleType="centerCrop"
-                            android:visibility="gone" />
-                    </LinearLayout>
-                </LinearLayout>
 
                 <!-- CCTV -->
                 <LinearLayout
