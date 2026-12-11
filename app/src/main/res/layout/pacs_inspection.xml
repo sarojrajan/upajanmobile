@@ -95,15 +95,21 @@
                         style="@style/FarmerFormLabel"
                         android:text="MSP Centre" />
 
+                    <Spinner
+                        android:id="@+id/spnMspCentre"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:spinnerMode="dropdown" />
+
                     <TextView
-                        android:id="@+id/txtMspName"
+                        android:id="@+id/txtMspStatus"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:fontFamily="sans-serif-medium"
+                        android:paddingVertical="8dp"
                         android:textColor="#1B5E20"
-                        android:textSize="17sp"
-                        android:textStyle="bold" />
+                        android:textSize="14sp"
+                        android:visibility="gone" />
                 </LinearLayout>
 
                 <!-- Weighing Machine Available -->
