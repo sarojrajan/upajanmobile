@@ -52,6 +52,9 @@ import com.example.farmerapplication.models.DSOLoginRequest
 import com.example.farmerapplication.models.DSOLoginResponse
 import com.example.farmerapplication.models.PaddyCapacityResponse
 import com.example.farmerapplication.models.AppVersionResponse
+import com.example.farmerapplication.models.DsoMspCenterResponse
+import com.example.farmerapplication.models.PacsInspectionRequest
+import com.example.farmerapplication.models.PacsInspectionResponse
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -257,12 +260,12 @@ interface ApiService {
 
     /** DSO login. */
     @Headers("Accept: application/json", "X-Tunnel-Skip-Anti-Phishing-Page: true")
-    @POST("api/Auth/DSO-DMSFCLogin")
+    @POST("api/Auth/DSO-DMSFCLogin-APP")
     fun dsoLogin(@Body request: DSOLoginRequest): Call<DSOLoginResponse>
 
     /** DMSFC login (same endpoint as DSO, usertype_id = 6). */
     @Headers("Accept: application/json", "X-Tunnel-Skip-Anti-Phishing-Page: true")
-    @POST("api/Auth/DSO-DMSFCLogin")
+    @POST("api/Auth/DSO-DMSFCLogin-APP")
     fun dmsfcLogin(@Body request: DSOLoginRequest): Call<DSOLoginResponse>
 
     /** Fetch paddy capacity details for an MSP centre (PACS). */
@@ -274,4 +277,14 @@ interface ApiService {
     @Headers("Accept: application/json", "X-Tunnel-Skip-Anti-Phishing-Page: true")
     @GET("api/NecessaryDropDown/GetAPIVersion")
     fun getApiVersion(): Call<AppVersionResponse>
+
+    /** Get MSP Centre by District ID*/
+    @Headers("Accept: application/json", "X-Tunnel-Skip-Anti-Phishing-Page: true")
+    @GET("api/NecessaryDropDown/GetMSPCenters")
+    fun getDsoMspCenters(@Query("district_code") districtCode: Int): Call<DsoMspCenterResponse>
+
+    /** Submit Pacs Inspection */
+    @Headers("Accept: application/json", "X-Tunnel-Skip-Anti-Phishing-Page: true")
+    @POST("api/PacsInspection/Submit_Inspection")
+    fun submitPacsInspection(@Body request: PacsInspectionRequest): Call<PacsInspectionResponse>
 }

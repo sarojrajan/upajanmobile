@@ -1,0 +1,646 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Background -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/app_bg" />
+
+    <!-- Green overlay -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0.2"
+        android:background="#0D2B14" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="10dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="16dp">
+
+            <!-- Main Inspection Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/login_card_bg"
+                android:elevation="12dp"
+                android:maxWidth="600dp"
+                android:orientation="vertical"
+                android:outlineAmbientShadowColor="#1B5E20"
+                android:outlineSpotShadowColor="#1B5E20"
+                android:paddingStart="14dp"
+                android:paddingTop="20dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="20dp">
+
+                <!-- Main Heading -->
+                <TextView
+                    android:id="@+id/txtPacsInspectionHeading"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/subtitle_chip_bg"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:paddingStart="14dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="6dp"
+                    android:shadowColor="#26000000"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="2"
+                    android:text="PACS Inspection"
+                    android:textColor="#1B5E20"
+                    android:textSize="21sp"
+                    android:textStyle="bold" />
+
+                <View
+                    style="@style/DetailDivider"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="16dp" />
+
+                <!-- MSP Centre -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/login_card_bg"
+                    android:elevation="3dp"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        style="@style/FarmerFormLabel"
+                        android:text="MSP Centre" />
+
+                    <Spinner
+                        android:id="@+id/spnMspCentre"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:spinnerMode="dropdown" />
+
+                    <TextView
+                        android:id="@+id/txtMspStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingVertical="8dp"
+                        android:textColor="#1B5E20"
+                        android:textSize="14sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Weighing Machine Available -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/login_card_bg"
+                    android:elevation="3dp"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        style="@style/FarmerFormLabel"
+                        android:text="Weighing Machine Available?" />
+
+                    <RadioGroup
+                        android:id="@+id/rgWeighingMachine"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rbWeighingYes"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="#1B5E20"
+                            android:text="Yes"
+                            android:textColor="#212121" />
+
+                        <RadioButton
+                            android:id="@+id/rbWeighingNo"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="#1B5E20"
+                            android:text="No"
+                            android:textColor="#212121" />
+                    </RadioGroup>
+
+                    <LinearLayout
+                        android:id="@+id/layoutWeighingCapture"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <Button
+                            android:id="@+id/btnCaptureWeighing"
+                            android:layout_width="wrap_content"
+                            android:layout_height="46dp"
+                            android:layout_gravity="center_horizontal"
+                            android:minWidth="180dp"
+                            android:background="@drawable/login_button_bg"
+                            android:drawableStart="@drawable/ic_camera"
+                            android:drawablePadding="8dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:gravity="center"
+                            android:minHeight="0dp"
+                            android:paddingStart="20dp"
+                            android:paddingEnd="20dp"
+                            android:text="Capture Image"
+                            android:textAllCaps="false"
+                            android:textColor="@android:color/white"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <ImageView
+                            android:id="@+id/imgWeighingPreview"
+                            android:layout_width="match_parent"
+                            android:layout_height="180dp"
+                            android:layout_marginTop="8dp"
+                            android:background="#E8F5E9"
+                            android:contentDescription="Weighing machine image preview"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Weighing Machine Calibration -->
+                <LinearLayout
+                    android:id="@+id/layoutCalibrationCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/login_card_bg"
+                    android:elevation="3dp"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        style="@style/FarmerFormLabel"
+                        android:text="Weighing Machine Calibrated?" />
+
+                    <RadioGroup
+                        android:id="@+id/rgCalibrated"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rbCalibratedYes"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="#1B5E20"
+                            android:text="Yes"
+                            android:textColor="#212121" />
+
+                        <RadioButton
+                            android:id="@+id/rbCalibratedNo"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="#1B5E20"
+                            android:text="No"
+                            android:textColor="#212121" />
+                    </RadioGroup>
+
+                    <LinearLayout
+                        android:id="@+id/layoutCalibrationDetails"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            style="@style/FarmerFormLabel"
+                            android:text="Last Calibration Date" />
+
+                        <EditText
+                            android:id="@+id/edtLastCalibrationDate"
+                            style="@style/FarmerEditableField"
+                            android:clickable="true"
+                            android:focusable="false"
+                            android:hint="Select date"
+                            android:inputType="none"
+                            android:drawableEnd="@drawable/ic_calendar"
+                            android:drawableTint="#1B5E20"
+                            android:drawablePadding="12dp"
+                            android:paddingEnd="16dp" />
+
+                        <TextView
+                            style="@style/FarmerFormLabel"
+                            android:text="Calibration Valid Till" />
+
+                        <EditText
+                            android:id="@+id/edtCalibrationDueDate"
+                            style="@style/FarmerEditableField"
+                            android:clickable="true"
+                            android:focusable="false"
+                            android:hint="Select date"
+                            android:inputType="none"
+                            android:drawableEnd="@drawable/ic_calendar"
+                            android:drawableTint="#1B5E20"
+                            android:drawablePadding="12dp"
+                            android:paddingEnd="16dp" />
+
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Online Quantity and Quantity in PACS -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/login_card_bg"
+                    android:elevation="3dp"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        style="@style/FarmerFormLabel"
+                        android:text="Online Quantity (Qntls)" />
+
+                    <TextView
+                        android:id="@+id/txtOnlineQuantity"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="1200.00 Qntls"
+                        android:textColor="#1B5E20"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        style="@style/FarmerFormLabel"
+                        android:layout_marginTop="10dp"
+                        android:text="Quantity in PACS (Qntls)" />
+
+                    <EditText
+                        android:id="@+id/edtQuantityInPacs"
+                        style="@style/FarmerEditableField"
+                        android:hint="Enter quantity in Qntls"
+                        android:inputType="numberDecimal"
+                        android:maxLength="12" />
+                </LinearLayout>
+
+                <!-- Bag Quantity -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/login_card_bg"
+                    android:elevation="3dp"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        style="@style/FarmerFormLabel"
+                        android:text="Bag Quantity (No. of bags)" />
+
+                    <EditText
+                        android:id="@+id/edtBagQuantity"
+                        style="@style/FarmerEditableField"
+                        android:hint="Enter number of bags"
+                        android:inputType="number"
+                        android:maxLength="7" />
+                </LinearLayout>
+
+                <!-- Bag Quality -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/login_card_bg"
+                    android:elevation="3dp"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        style="@style/FarmerFormLabel"
+                        android:text="Bag Quality" />
+
+                    <RadioGroup
+                        android:id="@+id/rgBagQuality"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rbBagGood"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="#1B5E20"
+                            android:text="Good"
+                            android:textColor="#212121" />
+
+                        <RadioButton
+                            android:id="@+id/rbBagAverage"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="#1B5E20"
+                            android:text="Average"
+                            android:textColor="#212121" />
+
+                        <RadioButton
+                            android:id="@+id/rbBagPoor"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="#1B5E20"
+                            android:text="Poor"
+                            android:textColor="#212121" />
+                    </RadioGroup>
+
+
+                </LinearLayout>
+
+                <!-- POS Machine -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/login_card_bg"
+                    android:elevation="3dp"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        style="@style/FarmerFormLabel"
+                        android:text="POS Machine Working?" />
+
+                    <RadioGroup
+                        android:id="@+id/rgPosMachine"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rbPosYes"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="#1B5E20"
+                            android:text="Yes"
+                            android:textColor="#212121" />
+
+                        <RadioButton
+                            android:id="@+id/rbPosNo"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="#1B5E20"
+                            android:text="No"
+                            android:textColor="#212121" />
+                    </RadioGroup>
+
+                    <LinearLayout
+                        android:id="@+id/layoutPosCapture"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <Button
+                            android:id="@+id/btnCapturePos"
+                            android:layout_width="wrap_content"
+                            android:layout_height="46dp"
+                            android:layout_gravity="center_horizontal"
+                            android:minWidth="180dp"
+                            android:background="@drawable/login_button_bg"
+                            android:drawableStart="@drawable/ic_camera"
+                            android:drawablePadding="8dp"
+                            android:elevation="3dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:gravity="center"
+                            android:paddingStart="20dp"
+                            android:paddingEnd="20dp"
+                            android:text="Capture Image"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="15sp" />
+
+                        <ImageView
+                            android:id="@+id/imgPosPreview"
+                            android:layout_width="match_parent"
+                            android:layout_height="180dp"
+                            android:layout_marginTop="8dp"
+                            android:background="#E8F5E9"
+                            android:contentDescription="POS machine image preview"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Moisture Meter -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/login_card_bg"
+                    android:elevation="3dp"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        style="@style/FarmerFormLabel"
+                        android:text="Moisture Meter Working?" />
+
+                    <RadioGroup
+                        android:id="@+id/rgMoistureMeter"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rbMoistureYes"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="#1B5E20"
+                            android:text="Yes"
+                            android:textColor="#212121" />
+
+                        <RadioButton
+                            android:id="@+id/rbMoistureNo"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="#1B5E20"
+                            android:text="No"
+                            android:textColor="#212121" />
+                    </RadioGroup>
+
+                    <LinearLayout
+                        android:id="@+id/layoutMoistureCapture"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <Button
+                            android:id="@+id/btnCaptureMoisture"
+                            android:layout_width="wrap_content"
+                            android:layout_height="46dp"
+                            android:layout_gravity="center_horizontal"
+                            android:minWidth="180dp"
+                            android:background="@drawable/login_button_bg"
+                            android:drawableStart="@drawable/ic_camera"
+                            android:drawablePadding="8dp"
+                            android:elevation="3dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:gravity="center"
+                            android:paddingStart="20dp"
+                            android:paddingEnd="20dp"
+                            android:text="Capture Image"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="15sp" />
+
+                        <ImageView
+                            android:id="@+id/imgMoisturePreview"
+                            android:layout_width="match_parent"
+                            android:layout_height="180dp"
+                            android:layout_marginTop="8dp"
+                            android:background="#E8F5E9"
+                            android:contentDescription="Moisture meter image preview"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Geofencing -->
+
+
+                <!-- CCTV -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/login_card_bg"
+                    android:elevation="3dp"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        style="@style/FarmerFormLabel"
+                        android:text="CCTV Installed?" />
+
+                    <RadioGroup
+                        android:id="@+id/rgCctv"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <RadioButton
+                            android:id="@+id/rbCctvYes"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="#1B5E20"
+                            android:text="Yes"
+                            android:textColor="#212121" />
+
+                        <RadioButton
+                            android:id="@+id/rbCctvNo"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:buttonTint="#1B5E20"
+                            android:text="No"
+                            android:textColor="#212121" />
+                    </RadioGroup>
+
+                    <LinearLayout
+                        android:id="@+id/layoutCctvCapture"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <Button
+                            android:id="@+id/btnCaptureCctv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="46dp"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginTop="8dp"
+                            android:minWidth="180dp"
+                            android:background="@drawable/login_button_bg"
+                            android:drawableStart="@drawable/ic_camera"
+                            android:drawablePadding="8dp"
+                            android:elevation="3dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:gravity="center"
+                            android:paddingStart="20dp"
+                            android:paddingEnd="20dp"
+                            android:text="Capture Image"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="15sp" />
+
+                        <ImageView
+                            android:id="@+id/imgCctvPreview"
+                            android:layout_width="match_parent"
+                            android:layout_height="180dp"
+                            android:layout_marginTop="8dp"
+                            android:background="#E8F5E9"
+                            android:contentDescription="CCTV image preview"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Submit Inspection -->
+                <Button
+                    android:id="@+id/btnSubmitInspection"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/login_button_bg"
+                    android:elevation="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.01"
+                    android:text="Submit Inspection"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="normal" />
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>
