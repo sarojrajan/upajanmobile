@@ -9,6 +9,7 @@
 /.idea/assetWizardSettings.xml
 /.api/ApiService
 /.api/RetrofitClient
+/.api/PdsAadhaarApi.kt
 .DS_Store
 /build
 /captures
