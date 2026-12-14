@@ -153,55 +153,6 @@
                 </LinearLayout>
 
 
-                <!-- ==================== MILLER LOGIN ==================== -->
-
-                <LinearLayout
-                    android:id="@+id/btnMillerLogin"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/login_button_bg"
-                    android:clickable="true"
-                    android:elevation="6dp"
-                    android:focusable="true"
-                    android:foreground="?android:attr/selectableItemBackground"
-                    android:gravity="center"
-                    android:minHeight="52dp"
-                    android:orientation="horizontal"
-                    android:outlineAmbientShadowColor="#1B5E20"
-                    android:outlineSpotShadowColor="#1B5E20"
-                    android:paddingStart="12dp"
-                    android:paddingTop="8dp"
-                    android:paddingEnd="12dp"
-                    android:paddingBottom="8dp">
-
-                    <FrameLayout
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
-                        android:layout_marginStart="2dp"
-                        android:layout_marginEnd="12dp"
-                        android:background="@drawable/icon_badge_bg">
-
-                        <ImageView
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="Miller Login Icon"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/ic_msp_login_logo" />
-
-                    </FrameLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-medium"
-                        android:gravity="center"
-                        android:text="Miller Login"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp" />
-
-                </LinearLayout>
 
 
                 <!-- ==================== DSO LOGIN ==================== -->
@@ -255,54 +206,6 @@
                 </LinearLayout>
 
 
-                <!-- ==================== DMSFC LOGIN ==================== -->
-
-                <LinearLayout
-                    android:id="@+id/btnDMSFCLogin"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/login_button_bg"
-                    android:clickable="true"
-                    android:elevation="6dp"
-                    android:focusable="true"
-                    android:foreground="?android:attr/selectableItemBackground"
-                    android:gravity="center"
-                    android:minHeight="52dp"
-                    android:orientation="horizontal"
-                    android:outlineAmbientShadowColor="#1B5E20"
-                    android:outlineSpotShadowColor="#1B5E20"
-                    android:paddingStart="12dp"
-                    android:paddingTop="8dp"
-                    android:paddingEnd="12dp"
-                    android:paddingBottom="8dp">
-
-                    <FrameLayout
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
-                        android:layout_marginStart="2dp"
-                        android:layout_marginEnd="12dp"
-                        android:background="@drawable/icon_badge_bg">
-
-                        <ImageView
-                            android:layout_width="30dp"
-                            android:layout_height="30dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="DMSFC Login Icon"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/ic_msp_login_logo" />
-
-                    </FrameLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-medium"
-                        android:gravity="center"
-                        android:text="DMSFC Login"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp" />
-
-                </LinearLayout>
 
             </LinearLayout>
 

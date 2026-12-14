@@ -19,6 +19,7 @@ import com.example.farmerapplication.models.FarmerSlotBookingRequest
 import com.example.farmerapplication.models.FarmerSlotBookingResponse
 import com.example.farmerapplication.models.MSPCenterDetailsResponse
 import com.example.farmerapplication.models.FarmerEligibilityResponse
+import com.example.farmerapplication.models.SlotBookingStatusResponse
 import org.json.JSONObject
 import retrofit2.Call
 import retrofit2.Callback
@@ -53,6 +54,8 @@ class BookSlotActivity : ComponentActivity() {
     private var selectedSlotDate: Date? = null
 
     private var eligibilityApiCall: Call<FarmerEligibilityResponse>? = null
+
+    private var slotStatusApiCall: Call<SlotBookingStatusResponse>? = null
     private var isEligibilityCheckRunning: Boolean = true
 
     private val eligibilityHandler = Handler(Looper.getMainLooper())
@@ -74,7 +77,7 @@ class BookSlotActivity : ComponentActivity() {
         loadMSPCenterName()
 
         // Check eligibility first.
-        checkFarmerEligibility()
+        checkSlotBookingStatus()
 
         setupClickListeners()
         setupBackButtonHandling()
@@ -123,6 +126,31 @@ class BookSlotActivity : ComponentActivity() {
                 validateAndBookSlot()
             }
         }
+    }
+
+
+    private fun checkSlotBookingStatus() {
+        slotStatusApiCall = RetrofitClient.apiService.getSlotBookingStatus()
+
+        slotStatusApiCall?.enqueue(object : Callback<SlotBookingStatusResponse> {
+            override fun onResponse(
+                call: Call<SlotBookingStatusResponse>,
+                response: Response<SlotBookingStatusResponse>
+            ) {
+                if (isFinishing || isDestroyed) return
+
+                if (response.isSuccessful && response.body()?.slotBookingStatus == 0) {
+                    handleEligibilityFailure("Slot Booking is not started yet")
+                } else {
+                    checkFarmerEligibility()
+                }
+            }
+
+            override fun onFailure(call: Call<SlotBookingStatusResponse>, throwable: Throwable) {
+                if (call.isCanceled || isFinishing || isDestroyed) return
+                checkFarmerEligibility()
+            }
+        })
     }
 
     // Checks whether the farmer is eligible for slot booking
@@ -225,7 +253,17 @@ class BookSlotActivity : ComponentActivity() {
         val dialog = AlertDialog.Builder(this)
             .setView(messageTextView)
             .setCancelable(false)
+            .setPositiveButton("Back") { alertDialog, _ ->
+                eligibilityHandler.removeCallbacksAndMessages(null)
+                alertDialog.dismiss()
+                finish()
+            }
             .create()
+
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                ?.setTextColor(getColor(android.R.color.holo_green_dark))
+        }
 
         dialog.show()
 
@@ -617,6 +655,9 @@ class BookSlotActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+
+        slotStatusApiCall?.cancel()
+        slotStatusApiCall = null
 
         eligibilityApiCall?.cancel()
         eligibilityApiCall = null

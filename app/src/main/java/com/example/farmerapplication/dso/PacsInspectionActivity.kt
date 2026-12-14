@@ -187,6 +187,21 @@ class PacsInspectionActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.pacs_inspection)
 
+
+        // Under Development Alert
+        AlertDialog.Builder(this)
+            .setTitle("Under Development")
+            .setMessage("This feature is currently under development. Please try again later.")
+            .setCancelable(false)
+            .setPositiveButton("Back") { dialog, _ ->
+                dialog.dismiss()
+                finish() // Return to previous page
+            }
+            .show()
+
+        return
+
+
         val prefs = getSharedPreferences("dso_prefs", MODE_PRIVATE)
         districtId = prefs.getInt("user_id", 0)
         dsoMobile = prefs.getString("mobile_no", null).orEmpty()

@@ -72,6 +72,21 @@ class SendCurrentSMSActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.msp_current_slot_booking_layout)
 
+
+        // Under Development Alert
+        AlertDialog.Builder(this)
+            .setTitle("Under Development")
+            .setMessage("This feature is currently under development. Please try again later.")
+            .setCancelable(false)
+            .setPositiveButton("Back") { dialog, _ ->
+                dialog.dismiss()
+                finish() // Return to previous page
+            }
+            .show()
+
+        return
+
+
         districtIdFromIntent = intent.getStringExtra(EXTRA_DISTRICT_ID).orEmpty()
         socIdFromIntent = intent.getStringExtra(EXTRA_SOC_ID).orEmpty()
 
