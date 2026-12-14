@@ -28,10 +28,11 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import com.example.farmerapplication.MainDashboardActivity
 import com.example.farmerapplication.R
+import com.example.farmerapplication.api.PdsAadhaarClient
+import com.example.farmerapplication.api.PdsOtpResponse
+import com.example.farmerapplication.api.PdsSendOtpRequest
+import com.example.farmerapplication.api.PdsVerifyOtpRequest
 import com.example.farmerapplication.api.RetrofitClient
-import com.example.farmerapplication.models.AadhaarOtpResponse
-import com.example.farmerapplication.models.AadhaarSendOtpRequest
-import com.example.farmerapplication.models.AadhaarVerifyOtpRequest
 import com.example.farmerapplication.models.ApiErrorResponse
 import com.example.farmerapplication.models.District
 import com.example.farmerapplication.models.DistrictResponse
@@ -39,10 +40,16 @@ import com.example.farmerapplication.models.FarmerRegistrationRequest
 import com.example.farmerapplication.models.FarmerRegistrationResponse
 import com.example.farmerapplication.models.RegistrationAvailabilityResponse
 import com.google.gson.Gson
+import com.google.gson.JsonParseException
+import com.google.gson.stream.MalformedJsonException
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 import java.io.IOException
+import java.net.ConnectException
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
+import javax.net.ssl.SSLException
 
 class FarmerFirstRegistrationActivity : ComponentActivity() {
 
@@ -77,8 +84,8 @@ class FarmerFirstRegistrationActivity : ComponentActivity() {
     private var mobileCheckApiCall: Call<RegistrationAvailabilityResponse>? = null
     private var aadhaarCheckApiCall: Call<RegistrationAvailabilityResponse>? = null
 
-    private var aadhaarSendOtpApiCall: Call<AadhaarOtpResponse>? = null
-    private var aadhaarVerifyOtpApiCall: Call<AadhaarOtpResponse>? = null
+    private var aadhaarSendOtpApiCall: Call<PdsOtpResponse>? = null
+    private var aadhaarVerifyOtpApiCall: Call<PdsOtpResponse>? = null
 
     private var isDistrictLoading = false
     private var isRegistrationLoading = false
@@ -98,7 +105,6 @@ class FarmerFirstRegistrationActivity : ComponentActivity() {
     private var isAadhaarVerified = false
     private var verifiedAadhaarNumber = ""
     private var aadhaarTransactionId = ""
-    private var aadhaarMaskedMobileNumber = ""
 
     private var aadhaarOtpDialog: AlertDialog? = null
 
@@ -106,6 +112,9 @@ class FarmerFirstRegistrationActivity : ComponentActivity() {
         private const val TAG_DISTRICT = "DistrictAPI"
         private const val TAG_REGISTRATION = "RegistrationAPI"
         private const val TAG_AADHAAR = "AadhaarVerification"
+
+        private const val PDS_STATUS_SUCCESS = 200
+        private const val PDS_OTP_MATCHED_MESSAGE = "OTP Matched Successfully"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -396,17 +405,17 @@ class FarmerFirstRegistrationActivity : ComponentActivity() {
         sendAadhaarOtp(aadhaarNumber)
     }
 
-    /** Calls the Aadhaar Generate OTP API. */
+    /** Calls the PDS Aadhaar Send OTP API. */
     private fun sendAadhaarOtp(aadhaarNumber: String) {
         showAadhaarOtpSending(true)
 
-        val request = AadhaarSendOtpRequest(aadhaarNumber = aadhaarNumber)
+        val request = PdsSendOtpRequest(aadhaarValue = aadhaarNumber)
 
         aadhaarSendOtpApiCall?.cancel()
-        aadhaarSendOtpApiCall = RetrofitClient.apiService.sendAadhaarOtp(request)
+        aadhaarSendOtpApiCall = PdsAadhaarClient.service.sendOtp(request)
 
-        aadhaarSendOtpApiCall?.enqueue(object : Callback<AadhaarOtpResponse> {
-            override fun onResponse(call: Call<AadhaarOtpResponse>, response: Response<AadhaarOtpResponse>) {
+        aadhaarSendOtpApiCall?.enqueue(object : Callback<PdsOtpResponse> {
+            override fun onResponse(call: Call<PdsOtpResponse>, response: Response<PdsOtpResponse>) {
                 showAadhaarOtpSending(false)
                 Log.d(TAG_AADHAAR, "Aadhaar Send OTP HTTP code: ${response.code()}")
                 if (response.isSuccessful) {
@@ -416,42 +425,50 @@ class FarmerFirstRegistrationActivity : ComponentActivity() {
                 }
             }
 
-            override fun onFailure(call: Call<AadhaarOtpResponse>, throwable: Throwable) {
+            override fun onFailure(call: Call<PdsOtpResponse>, throwable: Throwable) {
                 showAadhaarOtpSending(false)
                 if (call.isCanceled) return
 
                 resetAadhaarVerification(showStatus = false)
                 Log.e(TAG_AADHAAR, "Aadhaar Send OTP request failed", throwable)
 
-                val message = when (throwable) {
-                    is IOException -> "Unable to connect to the Aadhaar service. Check your internet connection and confirm that the API tunnel is running."
-                    else -> throwable.localizedMessage ?: "Unable to generate Aadhaar OTP."
-                }
-
-                showAadhaarFailure(message)
+                showAadhaarFailure(getAadhaarSendFailureMessage(throwable))
             }
         })
     }
 
-    /** Handles successful HTTP response from Aadhaar Send OTP API. */
-    private fun handleAadhaarSendOtpSuccess(aadhaarNumber: String, apiResponse: AadhaarOtpResponse?) {
+    /** Explains why the Send OTP request did not get a usable response. */
+    private fun getAadhaarSendFailureMessage(throwable: Throwable): String {
+        return when (throwable) {
+            is SocketTimeoutException -> "The Aadhaar service took too long to respond. Please try again."
+            is UnknownHostException -> "Unable to reach the Aadhaar service. Please check your internet connection."
+            is ConnectException -> "Could not connect to the Aadhaar server. Please try again after some time."
+            is SSLException -> "A secure connection to the Aadhaar server could not be established."
+            is MalformedJsonException, is JsonParseException -> "The Aadhaar server sent an invalid response. Please try again later."
+            is IOException -> "Network error while sending the OTP. Please try again."
+            else -> "Unable to send Aadhaar OTP. Please try again."
+        }
+    }
+
+    /** Handles successful HTTP response from the Send OTP API. */
+    private fun handleAadhaarSendOtpSuccess(aadhaarNumber: String, apiResponse: PdsOtpResponse?) {
         if (apiResponse == null) {
             resetAadhaarVerification(showStatus = false)
             showAadhaarFailure("Aadhaar server is down, Please try again after some time..")
             return
         }
 
-        if (apiResponse.statusCode != 200 || apiResponse.success != true) {
+        if (apiResponse.status != PDS_STATUS_SUCCESS) {
             resetAadhaarVerification(showStatus = false)
-            val message = buildAadhaarErrorMessage(apiResponse = apiResponse, defaultMessage = "Aadhaar server is down, Please try again after some time..")
+            val message = buildAadhaarErrorMessage(apiResponse = apiResponse, defaultMessage = "Unable to send Aadhaar OTP. Please try again.")
             showAadhaarFailure(message)
             return
         }
 
-        val transactionId = apiResponse.transactionId?.trim().orEmpty()
+        val transactionId = apiResponse.txn?.trim().orEmpty()
         if (transactionId.isEmpty()) {
             resetAadhaarVerification(showStatus = false)
-            showAadhaarFailure("The Aadhaar service did not return a transaction ID.")
+            showAadhaarFailure(buildAadhaarErrorMessage(apiResponse = apiResponse, defaultMessage = "The Aadhaar service did not return a transaction ID."))
             return
         }
 
@@ -464,15 +481,14 @@ class FarmerFirstRegistrationActivity : ComponentActivity() {
 
         verifiedAadhaarNumber = aadhaarNumber
         aadhaarTransactionId = transactionId
-        aadhaarMaskedMobileNumber = extractMaskedMobileNumber(apiResponse.aadhaarApiResponse)
 
         val message = apiResponse.message?.takeIf { it.isNotBlank() } ?: "OTP was sent successfully."
         showToastOnce(message)
-        showAadhaarOtpDialog(aadhaarNumber = aadhaarNumber, maskedMobileNumber = aadhaarMaskedMobileNumber)
+        showAadhaarOtpDialog(aadhaarNumber = aadhaarNumber)
     }
 
     /** Displays the custom Aadhaar OTP dialog. */
-    private fun showAadhaarOtpDialog(aadhaarNumber: String, maskedMobileNumber: String) {
+    private fun showAadhaarOtpDialog(aadhaarNumber: String) {
         aadhaarOtpDialog?.dismiss()
 
         val dialogView = LayoutInflater.from(this).inflate(R.layout.aadhaar_otp_dialog, null)
@@ -484,12 +500,7 @@ class FarmerFirstRegistrationActivity : ComponentActivity() {
         val layoutOtpButtons = dialogView.findViewById<LinearLayout>(R.id.layoutOtpButtons)
 
         val maskedAadhaar = maskAadhaarNumber(aadhaarNumber)
-
-        txtOtpMessage.text = if (maskedMobileNumber.isNotBlank()) {
-            "Enter the 6-digit OTP sent to Aadhaar-linked mobile number $maskedMobileNumber for Aadhaar $maskedAadhaar."
-        } else {
-            "Enter the 6-digit OTP sent to the mobile number linked with Aadhaar $maskedAadhaar."
-        }
+        txtOtpMessage.text = "Enter the 6-digit OTP sent to the mobile number linked with Aadhaar $maskedAadhaar."
 
         val dialog = AlertDialog.Builder(this)
             .setView(dialogView)
@@ -540,17 +551,17 @@ class FarmerFirstRegistrationActivity : ComponentActivity() {
         dialog.show()
     }
 
-    /** Calls the Aadhaar OTP verification API. */
+    /** Calls the PDS Aadhaar OTP verification API. */
     private fun verifyAadhaarOtp(
         aadhaarNumber: String, otp: String, dialog: AlertDialog, edtOtp: EditText,
         btnCancelOtp: Button, btnVerifyOtp: Button, progressOtpVerification: ProgressBar, layoutOtpButtons: LinearLayout
     ) {
         if (isAadhaarOtpVerifying) return
 
-        val request = AadhaarVerifyOtpRequest(
-            aadhaarNumber = aadhaarNumber,
-            otp = otp,
-            transactionId = aadhaarTransactionId
+        val request = PdsVerifyOtpRequest(
+            aadhaarValue = aadhaarNumber,
+            otpValue = otp,
+            txnValue = aadhaarTransactionId
         )
 
         showOtpDialogLoading(
@@ -559,10 +570,10 @@ class FarmerFirstRegistrationActivity : ComponentActivity() {
         )
 
         aadhaarVerifyOtpApiCall?.cancel()
-        aadhaarVerifyOtpApiCall = RetrofitClient.apiService.verifyAadhaarOtp(request)
+        aadhaarVerifyOtpApiCall = PdsAadhaarClient.service.verifyOtp(request)
 
-        aadhaarVerifyOtpApiCall?.enqueue(object : Callback<AadhaarOtpResponse> {
-            override fun onResponse(call: Call<AadhaarOtpResponse>, response: Response<AadhaarOtpResponse>) {
+        aadhaarVerifyOtpApiCall?.enqueue(object : Callback<PdsOtpResponse> {
+            override fun onResponse(call: Call<PdsOtpResponse>, response: Response<PdsOtpResponse>) {
                 showOtpDialogLoading(
                     isLoading = false, edtOtp = edtOtp, btnCancelOtp = btnCancelOtp, btnVerifyOtp = btnVerifyOtp,
                     progressOtpVerification = progressOtpVerification, layoutOtpButtons = layoutOtpButtons
@@ -583,7 +594,7 @@ class FarmerFirstRegistrationActivity : ComponentActivity() {
                 }
             }
 
-            override fun onFailure(call: Call<AadhaarOtpResponse>, throwable: Throwable) {
+            override fun onFailure(call: Call<PdsOtpResponse>, throwable: Throwable) {
                 showOtpDialogLoading(
                     isLoading = false, edtOtp = edtOtp, btnCancelOtp = btnCancelOtp, btnVerifyOtp = btnVerifyOtp,
                     progressOtpVerification = progressOtpVerification, layoutOtpButtons = layoutOtpButtons
@@ -606,7 +617,7 @@ class FarmerFirstRegistrationActivity : ComponentActivity() {
 
     /** Handles HTTP 200 response from the Aadhaar verification API. */
     private fun handleAadhaarVerificationResponse(
-        aadhaarNumber: String, apiResponse: AadhaarOtpResponse?, dialog: AlertDialog, edtOtp: EditText
+        aadhaarNumber: String, apiResponse: PdsOtpResponse?, dialog: AlertDialog, edtOtp: EditText
     ) {
         if (apiResponse == null) {
             val message = "Aadhaar server is down, Please try again after some time.."
@@ -615,7 +626,9 @@ class FarmerFirstRegistrationActivity : ComponentActivity() {
             return
         }
 
-        val isVerified = apiResponse.statusCode == 200 && apiResponse.success == true && apiResponse.aadhaarVerified == true
+        // Both are checked, so that a status 200 with a failure message is not accepted.
+        val isVerified = apiResponse.status == PDS_STATUS_SUCCESS &&
+                apiResponse.message?.trim().equals(PDS_OTP_MATCHED_MESSAGE, ignoreCase = true)
 
         if (!isVerified) {
             val message = buildAadhaarErrorMessage(apiResponse = apiResponse, defaultMessage = "The entered Aadhaar OTP could not be verified.")
@@ -748,20 +761,12 @@ class FarmerFirstRegistrationActivity : ComponentActivity() {
         isAadhaarVerified = false
         verifiedAadhaarNumber = ""
         aadhaarTransactionId = ""
-        aadhaarMaskedMobileNumber = ""
 
         aadhaarOtpDialog?.dismiss()
         aadhaarOtpDialog = null
 
         showAadhaarUnverifiedState(showStatus)
         updateSubmitButtonState()
-    }
-
-    /** Extracts a masked mobile number from XML API responses. */
-    private fun extractMaskedMobileNumber(aadhaarApiResponse: String?): String {
-        if (aadhaarApiResponse.isNullOrBlank()) return ""
-        val pattern = Regex(pattern = """\*{3,}\d{4}""")
-        return pattern.find(aadhaarApiResponse)?.value.orEmpty()
     }
 
     /** Masks Aadhaar as XXXX XXXX 0352. */
@@ -1000,10 +1005,10 @@ class FarmerFirstRegistrationActivity : ComponentActivity() {
     }
 
     /** Parses the Aadhaar failure response. */
-    private fun parseAadhaarErrorResponse(rawErrorBody: String?): AadhaarOtpResponse? {
+    private fun parseAadhaarErrorResponse(rawErrorBody: String?): PdsOtpResponse? {
         return try {
             if (rawErrorBody.isNullOrBlank()) null
-            else Gson().fromJson(rawErrorBody, AadhaarOtpResponse::class.java)
+            else Gson().fromJson(rawErrorBody, PdsOtpResponse::class.java)
         } catch (exception: Exception) {
             Log.e(TAG_AADHAAR, "Unable to parse Aadhaar error response", exception)
             null
@@ -1013,30 +1018,17 @@ class FarmerFirstRegistrationActivity : ComponentActivity() {
     private fun handleAadhaarApiError(httpCode: Int, rawErrorBody: String?, defaultMessage: String) {
         resetAadhaarVerification(showStatus = false)
 
-        val errorResponse = parseAadhaarErrorResponse(rawErrorBody)
         val message = buildAadhaarErrorMessage(
-            apiResponse = errorResponse,
-            defaultMessage = errorResponse?.message ?: getAadhaarHttpErrorMessage(httpCode = httpCode, defaultMessage = defaultMessage)
+            apiResponse = parseAadhaarErrorResponse(rawErrorBody),
+            defaultMessage = getAadhaarHttpErrorMessage(httpCode = httpCode, defaultMessage = defaultMessage)
         )
 
         showAadhaarFailure(message)
     }
 
-    private fun buildAadhaarErrorMessage(apiResponse: AadhaarOtpResponse?, defaultMessage: String): String {
-        val apiMessage = apiResponse?.message?.trim()?.takeIf { it.isNotEmpty() }
-        if (apiMessage != null) return apiMessage
-
-        val errorCode = apiResponse?.aadhaarErrorCode?.trim()?.takeIf { it.isNotEmpty() }
-
-        return when (errorCode) {
-            "100", "400" -> "The entered Aadhaar details are invalid."
-            "300", "403" -> "The Aadhaar OTP is invalid or has expired. Please enter the latest OTP."
-            "330" -> "The Aadhaar OTP has expired. Please request a new OTP."
-            "570" -> "The OTP verification attempts have been exceeded. Please request a new OTP."
-            "CSC:27" -> "The Aadhaar service is currently unable to reach UIDAI. Please try again later."
-            null -> defaultMessage
-            else -> "Aadhaar server is down, Please try again after some time.."
-        }
+    /** Prefers the server message, otherwise uses the default message. */
+    private fun buildAadhaarErrorMessage(apiResponse: PdsOtpResponse?, defaultMessage: String): String {
+        return apiResponse?.message?.trim()?.takeIf { it.isNotEmpty() } ?: defaultMessage
     }
 
     private fun getAadhaarHttpErrorMessage(

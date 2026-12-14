@@ -386,6 +386,42 @@
 
                 </FrameLayout>
 
+                <!-- Modern KMS Information Alert -->
+                <LinearLayout
+                    android:id="@+id/layoutKmsAlert"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/kms_alert_bg"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+
+                    <!-- Information Icon -->
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="Information"
+                        android:src="@drawable/ic_info_green"
+                        android:tint="#1B5E20" />
+
+                    <!-- Alert Message -->
+                    <TextView
+                        android:id="@+id/txtKmsAlert"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="start|center_vertical"
+                        android:text="Please note: You will be able to provide paddy in the next KMS (2027–2028)."
+                        android:textColor="#1B5E20"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:lineSpacingExtra="2dp" />
+
+                </LinearLayout>
+
             </LinearLayout>
 
         </LinearLayout>
