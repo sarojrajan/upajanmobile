@@ -22,6 +22,7 @@ object RetrofitClient {
 
     // WARNING: Disables SSL certificate + hostname verification for ALL API calls.
     // Set to false (or tie it to BuildConfig.DEBUG) before releasing the app.
+    //
     private const val ALLOW_INSECURE_SSL = true
 
     private val gson by lazy {
