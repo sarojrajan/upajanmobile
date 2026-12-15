@@ -30,7 +30,7 @@ class MainDashboardActivity : ComponentActivity() {
 
     companion object {
         private const val UPDATE_URL = "https://uparjan.jharkhand.gov.in/farmerAppMobileVer.aspx"
-        private const val REQUIRED_VERSION = "1.4"
+        private const val REQUIRED_VERSION = "2.0"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
